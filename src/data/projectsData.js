@@ -35,9 +35,7 @@ export const allProjects = [
       'https://cdn.phototourl.com/free/2026-07-26-863554a3-eb76-44a2-b574-1d521a5db03b.png',
       'https://cdn.phototourl.com/free/2026-07-26-58c5a689-d2b8-4b53-9cfa-6181391c8861.png',
       'https://cdn.phototourl.com/free/2026-07-26-83c8f1cb-d842-4715-bebf-5fdd79dc1c20.png',
-      'https://cdn.phototourl.com/free/2026-07-26-7bb9d3aa-83b1-49db-9588-0fdcb24ea53c.png',
-      ''
-
+      'https://cdn.phototourl.com/free/2026-07-26-7bb9d3aa-83b1-49db-9588-0fdcb24ea53c.png'
     ],
     fullStory:
       'Prakash Electrical Service successfully completed electrical infrastructure for The Parterre, delivering power distribution, lighting installations, panel work, cable laying, and safety systems while maintaining high-quality standards.',
@@ -92,7 +90,7 @@ export const allProjects = [
     id: 'la-ariba',
     title: 'La Ariba Hotel',
     desc: 'Electrical works for hospitality spaces including guest room circuits, banquet lighting, and emergency power readiness.',
-    bg: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80',
+    bg: 'https://cdn.phototourl.com/member/2026-07-26-d34effbf-3f1d-4c9b-8033-88b26c73b3a2.png',
     tag: 'Hospitality',
     category: 'Hospitality',
     client: 'La Ariba Hotel',
@@ -107,11 +105,20 @@ export const allProjects = [
       'Ensured uninterrupted power support with robust backup planning and testing.'
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80'
+      'https://cdn.phototourl.com/member/2026-07-26-d34effbf-3f1d-4c9b-8033-88b26c73b3a2.png',
+      'https://cdn.phototourl.com/free/2026-07-26-7a901fe4-ec1f-4d6c-8f75-e2a2c12ec091.png',
+      'https://cdn.phototourl.com/free/2026-07-26-fd7bad55-ab1c-4392-9cd4-6320f942bad9.png',
+      'https://cdn.phototourl.com/member/2026-07-26-70462d63-6044-4b00-aa9f-f14af7a9c6c3.png',
+      'https://cdn.phototourl.com/member/2026-07-26-8a85de67-bf26-4877-8457-248872a3bcc2.png',
+      'https://cdn.phototourl.com/member/2026-07-26-0ce30419-fdf0-4368-abda-bb6de7a7c18e.png',
+      'https://cdn.phototourl.com/member/2026-07-26-22e4e5eb-a035-4138-9948-303a8cd7e736.png',
+      'https://cdn.phototourl.com/member/2026-07-26-e26ec8f8-c30c-4aa5-a8c7-fd9f0a86f0e9.png',
+      'https://cdn.phototourl.com/member/2026-07-26-d4bf1c89-8a7f-463b-a6a1-5dc4bf537625.png',
+      'https://cdn.phototourl.com/member/2026-07-26-e49ddb52-ee36-40f4-a8a6-c1e6ba665fd8.png',
+      'https://cdn.phototourl.com/member/2026-07-26-0fa101c7-6a2a-4c3a-9434-dc50729980e8.png',
+      'https://cdn.phototourl.com/member/2026-07-26-0fa101c7-6a2a-4c3a-9434-dc50729980e8.png',
+      'https://cdn.phototourl.com/member/2026-07-26-b27bedd9-55cb-4a97-a1d6-2d6688f279f7.png',
+      'https://cdn.phototourl.com/member/2026-07-26-29366531-0802-4d27-a51f-c1b36633c01d.png',
     ],
     fullStory:
       'Executed complete electrical works for hotel rooms and banquet halls including decorative lighting, power outlets, distribution panels, emergency lighting, and earthing systems.',
@@ -191,7 +198,7 @@ export const allProjects = [
     id: 'trp-banquets',
     title: 'TRP Banquets',
     desc: 'Complete banquet electrical systems with stage power, decorative lighting, and event-ready infrastructure.',
-    bg: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=80',
+    bg: 'https://cdn.phototourl.com/member/2026-07-26-dff84482-cd3a-4b5e-97f4-d0357e8bb798.png',
     tag: 'Commercial',
     category: 'Commercial',
     client: 'TRP Banquets',
@@ -199,18 +206,25 @@ export const allProjects = [
     year: '2023',
     duration: 'Completed',
     voltage: '415V Commercial Distribution',
-    services: ['Event Power', 'Lighting', 'Backup Systems', 'Emergency Supply'],
+    services: ['Event Power', 'Lighting', 'Backup Systems', 'Panel work', 'Emergency Supply'],
     highlights: [
       'Delivered event-ready electrical infrastructure for large-scale banquet operations.',
       'Installed stage and decorative lighting with dependable power routing.',
       'Built a reliable backup and emergency system for uninterrupted service.'
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80'
+      'https://cdn.phototourl.com/member/2026-07-26-1627142b-7957-4f43-89e7-83d30269184d.png',
+      'https://cdn.phototourl.com/member/2026-07-26-063ce48f-358b-46ff-8a20-b0961b017276.png',
+      'https://cdn.phototourl.com/member/2026-07-26-68246837-d193-44cc-ab2e-83893c87e821.png',
+      'https://cdn.phototourl.com/member/2026-07-26-539bd432-b2c1-4fb1-a7b5-b866e8501a4e.png',
+      'https://cdn.phototourl.com/member/2026-07-26-dff84482-cd3a-4b5e-97f4-d0357e8bb798.png',
+      'https://cdn.phototourl.com/member/2026-07-26-dae35f1d-65be-4aba-bdaa-6a18ee2a41aa.png',
+      'https://cdn.phototourl.com/member/2026-07-26-539bd432-b2c1-4fb1-a7b5-b866e8501a4e.png',
+      'https://cdn.phototourl.com/member/2026-07-26-e752fc75-f638-41c1-ac43-f21893cfb0bf.png',
+      'https://cdn.phototourl.com/member/2026-07-26-f091f2cb-8ccb-42d6-92ca-66732a278edf.png',
+      'https://cdn.phototourl.com/member/2026-07-26-1f5789b8-cfe2-4a7d-b557-95d2473d88b3.png',
+      'https://cdn.phototourl.com/member/2026-07-26-77b7c4a8-5e0a-40b4-99a8-fbead7af5c48.png',
+      'https://cdn.phototourl.com/member/2026-07-26-83f969a8-7f69-4a1a-9425-8773ecfc445d.png'
     ],
     fullStory:
       'Installed complete electrical infrastructure for banquet facilities including decorative lighting, stage power supply, distribution panels, emergency lighting, and backup electrical systems.',
