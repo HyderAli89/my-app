@@ -1,78 +1,113 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { fadeInUp, staggerContainer, buttonHover } from '../utils/motion';
 
 export default function Hero({ onOpenQuote }) {
   const heroBg = "/hero_bg.png";
 
   return (
-    <section className="relative min-h-[921px] flex items-center overflow-hidden bg-background" id="home">
+    <section className="relative min-h-0 md:min-h-[921px] flex items-center overflow-hidden bg-background py-10 sm:py-16 md:py-xl" id="home">
       {/* High-Res Background Image Layer */}
       <div className="absolute inset-0 z-0">
-        <div
-          className="w-full h-full bg-cover bg-center opacity-90 scale-100 transition-all duration-1000"
+        <motion.div
+          initial={{ scale: 1.05, opacity: 0.8 }}
+          animate={{ scale: 1, opacity: 0.9 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="w-full h-full bg-cover bg-center"
           style={{ backgroundImage: `url('${heroBg}')` }}
-        ></div>
+        />
         {/* Subtle gradient overlay to ensure text contrast while keeping background crystal clear */}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent"></div>
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-container-max mx-auto px-gutter w-full py-xl">
+      <motion.div
+        variants={staggerContainer(0.12, 0.1)}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 max-w-container-max mx-auto px-4 sm:px-6 md:px-gutter w-full"
+      >
         <div className="max-w-3xl">
-          <span className="inline-block px-4 py-2 bg-secondary-container text-on-secondary-container font-label-caps text-label-caps rounded-full mb-md font-bold tracking-wider shadow-sm">
+          <motion.span
+            variants={fadeInUp(0.1)}
+            className="inline-block px-3.5 py-1.5 sm:px-4 sm:py-2 bg-secondary-container text-on-secondary-container font-label-caps text-[11px] sm:text-label-caps rounded-full mb-3 sm:mb-md font-bold tracking-wider shadow-sm"
+          >
             ESTABLISHED SINCE 1992 • 33+ YEARS
-          </span>
+          </motion.span>
 
-          <h1 className="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero text-on-primary-fixed mb-md font-extrabold tracking-tight">
+          <motion.h1
+            variants={fadeInUp(0.2)}
+            className="font-headline text-2xl sm:text-4xl md:text-display-hero text-on-primary-fixed mb-3 sm:mb-md font-extrabold tracking-tight leading-tight"
+          >
             Prakash Electrical <span className="text-primary-container">Service</span>
-          </h1>
+          </motion.h1>
 
-          <div className="text-xl md:text-2xl font-headline font-bold text-primary mb-md flex items-center gap-3">
-            <span className="w-10 h-1 bg-primary rounded-full inline-block"></span>
+          <motion.div
+            variants={fadeInUp(0.3)}
+            className="text-lg sm:text-xl md:text-2xl font-headline font-bold text-primary mb-4 sm:mb-md flex items-center gap-2.5 sm:gap-3"
+          >
+            <span className="w-8 sm:w-10 h-1 bg-primary rounded-full inline-block"></span>
             <span>All Types of Electricians Work</span>
-          </div>
+          </motion.div>
 
-          <p className="font-body-lg text-body-lg text-on-surface-variant mb-lg leading-relaxed max-w-2xl font-medium">
+          <motion.p
+            variants={fadeInUp(0.4)}
+            className="text-sm sm:text-base md:text-body-lg text-on-surface-variant mb-6 md:mb-lg leading-relaxed max-w-2xl font-medium"
+          >
             33+ Years of Trusted Electrical Excellence with 600+ Successfully Completed Projects. Experience reliability that defines the industry standard in Residential, Commercial, and Industrial power execution.
-          </p>
+          </motion.p>
 
           {/* Direct Hotline */}
-          <div className="mb-lg p-4 bg-on-secondary-fixed/95 backdrop-blur-md text-white rounded-2xl flex flex-wrap items-center justify-between gap-4 max-w-lg shadow-2xl border border-white/10">
+          <motion.div
+            variants={fadeInUp(0.5)}
+            whileHover={{ y: -3, transition: { duration: 0.2 } }}
+            className="mb-6 md:mb-lg p-3.5 sm:p-4 bg-on-secondary-fixed/95 backdrop-blur-md text-white rounded-2xl flex flex-wrap items-center justify-between gap-3 sm:gap-4 max-w-lg shadow-2xl border border-white/10"
+          >
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-primary-container text-white flex items-center justify-center font-bold shadow-md">
-                <span className="material-symbols-outlined text-2xl">call</span>
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary-container text-white flex items-center justify-center font-bold shadow-md shrink-0">
+                <span className="material-symbols-outlined text-xl sm:text-2xl">call</span>
               </div>
               <div>
-                <div className="text-[11px] text-secondary-fixed-dim font-bold uppercase tracking-wider">Master Hotline</div>
-                <div className="text-base font-extrabold text-white">9712552483 / 9909885429</div>
+                <div className="text-[10px] sm:text-[11px] text-secondary-fixed-dim font-bold uppercase tracking-wider">Master Hotline</div>
+                <div className="text-xs sm:text-sm md:text-base font-extrabold text-white">9712552483 / 9909885429</div>
               </div>
             </div>
-            <a
+            <motion.a
+              {...buttonHover}
               href="tel:9712552483"
-              className="bg-primary text-on-primary px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-primary-container transition-all shadow-md"
+              className="bg-primary text-on-primary px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold hover:bg-primary-container transition-colors shadow-md shrink-0"
             >
               Call Now
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-md">
-            <button
+          <motion.div variants={fadeInUp(0.6)} className="flex flex-col sm:flex-row gap-3 sm:gap-md">
+            <motion.button
+              {...buttonHover}
               onClick={onOpenQuote}
-              className="bg-primary text-on-primary px-lg py-md rounded-xl font-bold hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-primary text-on-primary px-6 py-3.5 sm:px-lg sm:py-md rounded-xl font-bold hover:shadow-xl transition-shadow flex items-center justify-center gap-2 text-sm sm:text-base"
             >
               <span>Get Free Consultation</span>
-              <span className="material-symbols-outlined text-xl">bolt</span>
-            </button>
-            <a
+              <motion.span
+                animate={{ rotate: [0, 15, -15, 0] }}
+                transition={{ repeat: Infinity, duration: 3, repeatDelay: 2 }}
+                className="material-symbols-outlined text-xl"
+              >
+                bolt
+              </motion.span>
+            </motion.button>
+            <motion.a
+              {...buttonHover}
               href="#projects"
-              className="bg-on-secondary-fixed text-on-secondary px-lg py-md rounded-xl font-bold border border-outline/20 hover:bg-on-secondary-fixed/90 transition-all duration-300 transform hover:-translate-y-1 text-center flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-on-secondary-fixed text-on-secondary px-6 py-3.5 sm:px-lg sm:py-md rounded-xl font-bold border border-outline/20 hover:bg-on-secondary-fixed/90 transition-colors text-center flex items-center justify-center gap-2 text-sm sm:text-base"
             >
               <span>View Projects</span>
               <span className="material-symbols-outlined text-xl text-tertiary-fixed">arrow_downward</span>
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

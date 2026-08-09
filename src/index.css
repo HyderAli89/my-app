@@ -1,14 +1,93 @@
-:root {
-  --primary: #0050cb;
-  --primary-container: #0066ff;
-  --on-primary: #ffffff;
-  --secondary: #565e74;
-  --on-secondary-fixed: #131b2e;
-  --tertiary-fixed: #ffe083;
-  --background: #f7f9fb;
-  --surface: #f7f9fb;
-  --font-headline: 'Montserrat', sans-serif;
-  --font-body: 'Inter', sans-serif;
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #0050cb;
+  --color-primary-container: #0066ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-fixed: #001849;
+  --color-on-primary-fixed-variant: #003fa4;
+  --color-on-primary-container: #f8f7ff;
+  --color-primary-fixed: #dae1ff;
+  --color-primary-fixed-dim: #b3c5ff;
+  --color-inverse-primary: #b3c5ff;
+
+  --color-secondary: #565e74;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dae2fd;
+  --color-on-secondary-container: #5c647a;
+  --color-secondary-fixed: #dae2fd;
+  --color-secondary-fixed-dim: #bec6e0;
+  --color-on-secondary-fixed: #131b2e;
+  --color-on-secondary-fixed-variant: #3f465c;
+
+  --color-tertiary: #735c00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #cea700;
+  --color-on-tertiary-container: #4e3e00;
+  --color-tertiary-fixed: #ffe083;
+  --color-tertiary-fixed-dim: #eec200;
+  --color-on-tertiary-fixed: #231b00;
+  --color-on-tertiary-fixed-variant: #574500;
+
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-surface-dim: #d8dadc;
+  --color-surface-bright: #f7f9fb;
+  --color-surface-variant: #e0e3e5;
+  --color-on-surface-variant: #424656;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-tint: #0054d6;
+  --color-inverse-surface: #2d3133;
+  --color-inverse-on-surface: #eff1f3;
+
+  --color-outline: #727687;
+  --color-outline-variant: #c2c6d8;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Font Families */
+  --font-family-headline: 'Montserrat', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 12px;
+  --spacing-base: 8px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+  --spacing-gutter: 24px;
+  --spacing-container-max: 1280px;
+
+  /* Explicit Container Max Widths (fixes max-w-* collision with --spacing in Tailwind v4) */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+  --max-width-2xl: 42rem;
+  --max-width-3xl: 48rem;
+  --max-width-4xl: 56rem;
+  --max-width-5xl: 64rem;
+  --max-width-6xl: 72rem;
+  --max-width-7xl: 80rem;
+  --max-width-container-max: 1280px;
+
+  /* Border Radius */
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
 }
 
 html {
@@ -18,8 +97,8 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-body);
-  background-color: var(--background);
+  font-family: 'Inter', sans-serif;
+  background-color: #f7f9fb;
   color: #191c1e;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -49,8 +128,15 @@ body {
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .container-max {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 
 /* Typography Helpers */
@@ -64,22 +150,22 @@ body {
 
 .text-display-hero {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.5rem, 5.5vw + 1rem, 4.5rem);
+  font-size: clamp(1.85rem, 5vw + 0.5rem, 4.5rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .text-headline-lg {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2rem, 3.5vw + 0.5rem, 3rem);
+  font-size: clamp(1.5rem, 3.5vw + 0.25rem, 3rem);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .text-headline-md {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.35rem, 2vw + 0.5rem, 1.875rem);
+  font-size: clamp(1.15rem, 2vw + 0.25rem, 1.875rem);
   font-weight: 600;
   line-height: 1.3;
 }

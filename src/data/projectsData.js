@@ -232,5 +232,42 @@ export const allProjects = [
       'High-quality electrical work completed on schedule.',
     clientName: 'Facility Management',
     clientCompany: 'TRP Banquets'
+  },
+
+  {
+    id: 'hope-hospital-himatnagar',
+    title: 'Hope Hospital',
+    desc: 'Complete hospital electrical infrastructure with reliable power distribution, lighting, safety systems, and emergency power support.',
+    bg: 'https://cdn.phototourl.com/free/2026-08-09-5bfabb4c-9dc3-4db7-b092-c26f95cedf80.png',
+    tag: 'Commercial',
+    category: 'Commercial',
+    client: 'Dr. Varis ali Momin',
+    location: 'Himatnagar',
+    year: '2024',
+    duration: 'Completed',
+    voltage: '415V Hospital Distribution',
+    services: [
+      'Power Distribution',
+      'Hospital Wiring',
+      'Lighting',
+      'Emergency Power',
+      'Safety Systems'
+    ],
+    highlights: [
+      'Executed reliable electrical infrastructure for hospital operations.',
+      'Installed lighting, power distribution, and emergency electrical systems.',
+      'Completed testing and safety checks to ensure dependable day-to-day operation.'
+    ],
+    gallery: [
+      'https://cdn.phototourl.com/free/2026-08-09-e705d437-a0d6-4cba-882c-dfb3d47d0363.png',
+      'https://cdn.phototourl.com/free/2026-08-09-b157da78-5362-433a-8c4a-00f8b52d6afa.png',
+      'https://cdn.phototourl.com/free/2026-08-09-bf7f97e6-a8a7-4110-8ef5-ac9a5ff28ed3.png'
+    ],
+    fullStory:
+      'Prakash Electrical Service completed electrical works for Hope Hospital, Himatnagar, including power distribution, hospital wiring, lighting, emergency power support, and electrical safety systems.',
+    testimonial:
+      'Reliable electrical execution with professional workmanship and attention to safety.',
+    clientName: 'Dr. Varis ali Momin',
+    clientCompany: 'Hope Hospital'
   }
 ];

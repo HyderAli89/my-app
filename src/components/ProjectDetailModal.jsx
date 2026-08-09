@@ -82,14 +82,31 @@ export default function ProjectDetailModal({ project, onClose, onOpenQuote }) {
 
           {project.gallery && project.gallery.length > 0 && (
             <div>
-              <h4 className="mb-4 flex items-center gap-2 font-headline text-lg font-bold text-on-surface">
-                <span className="material-symbols-outlined text-primary">photo_library</span>
-                <span>Visual Project Gallery</span>
-              </h4>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="mb-4 flex items-center justify-between">
+                <h4 className="flex items-center gap-2 font-headline text-lg font-bold text-on-surface">
+                  <span className="material-symbols-outlined text-primary">photo_library</span>
+                  <span>Visual Project Gallery</span>
+                </h4>
+                <span className="text-xs font-semibold text-on-surface-variant">
+                  {project.gallery.length} Photos
+                </span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {project.gallery.map((imgUrl, i) => (
-                  <div key={`${imgUrl}-${i}`} className="aspect-video overflow-hidden rounded-xl border border-outline-variant/20 shadow-md">
-                    <img src={imgUrl} alt={`${project.title} gallery ${i + 1}`} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <div
+                    key={`${imgUrl}-${i}`}
+                    className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-900 shadow-md transition-all duration-300 hover:shadow-xl"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${project.title} gallery ${i + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-slate-950/70 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="rounded-full bg-primary/90 px-2.5 py-0.5 text-[11px] font-extrabold uppercase text-on-primary shadow">
+                        Photo #{i + 1}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>

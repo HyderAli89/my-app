@@ -7,7 +7,7 @@ export default function ProjectFilter({ categories, activeFilter, onSelectFilter
         <button
           key={cat}
           onClick={() => onSelectFilter(cat)}
-          className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
+          className={`px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold transition-all ${
             activeFilter === cat
               ? 'bg-primary text-on-primary shadow-md'
               : 'bg-surface-container-lowest text-on-surface hover:bg-surface-container border border-outline-variant/40'

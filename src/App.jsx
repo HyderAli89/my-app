@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -20,6 +21,8 @@ function App() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('home');
 
+  const [scrollPosition, setScrollPosition] = useState(0);
+
   const handleOpenQuote = () => setIsQuoteOpen(true);
   const handleCloseQuote = () => setIsQuoteOpen(false);
 
@@ -35,15 +38,27 @@ function App() {
   };
 
   const handleSelectProject = (project) => {
+    if (typeof window !== 'undefined') {
+      setScrollPosition(window.scrollY);
+    }
     setSelectedProject(project);
     setCurrentPage('project-detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleBackToHome = () => {
     setCurrentPage('home');
     setSelectedProject(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setActiveTab('projects');
+
+    setTimeout(() => {
+      const projectsElem = document.getElementById('projects');
+      if (projectsElem) {
+        projectsElem.scrollIntoView({ behavior: 'smooth' });
+      } else if (scrollPosition) {
+        window.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+      }
+    }, 60);
   };
 
   return (
@@ -88,6 +103,28 @@ function App() {
 
       {/* Quote / Consultation Modal */}
       <QuoteModal isOpen={isQuoteOpen} onClose={handleCloseQuote} />
+
+      {/* Floating WhatsApp Quick Chat Widget */}
+      <motion.a
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1, y: [0, -6, 0] }}
+        transition={{
+          y: { repeat: Infinity, duration: 3, ease: 'easeInOut' },
+          scale: { duration: 0.4 },
+          opacity: { duration: 0.4 },
+        }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        href="https://wa.me/919712552483?text=Hello%20Prakash%20Electrical%20Service%2C%20I%20need%20assistance%20with%20an%20electrical%20project."
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 sm:gap-2.5 rounded-full bg-[#25D366] px-3 py-2.5 sm:px-4 sm:py-3 text-white shadow-2xl transition-colors hover:bg-[#1ebd59] border-2 border-white/20"
+        title="Chat with Prakash Electrical Service on WhatsApp"
+        aria-label="Direct WhatsApp Chat"
+      >
+        <span className="material-symbols-outlined text-xl sm:text-2xl">chat</span>
+        <span className="hidden text-xs font-extrabold tracking-wide sm:inline">WhatsApp Chat (9712552483)</span>
+      </motion.a>
     </div>
   );
 }

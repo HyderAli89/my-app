@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
+import { buttonHover } from '../utils/motion';
 
 export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,11 +18,11 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
 
   return (
     <nav className="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0px_10px_30px_rgba(15,23,42,0.05)] border-b border-outline-variant/20">
-      <div className="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto py-4">
+      <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-gutter max-w-container-max mx-auto py-3 sm:py-4">
         {/* Brand / Logo */}
         <button
           onClick={() => onNavigate('home')}
-          className="flex items-center gap-3 text-left focus:outline-none"
+          className="flex items-center gap-3 text-left focus:outline-none transition-transform hover:scale-105"
         >
           <Logo />
         </button>
@@ -32,11 +34,10 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
               key={link.name}
               href={link.href}
               onClick={() => onNavigate(link.key)}
-              className={`font-body font-semibold text-sm transition-colors duration-300 ${
-                activeTab === link.key
-                  ? 'text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-bold'
-                  : 'text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary'
-              }`}
+              className={`font-body font-semibold text-sm transition-colors duration-300 ${activeTab === link.key
+                ? 'text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-bold'
+                : 'text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary'
+                }`}
             >
               {link.name}
             </a>
@@ -45,21 +46,14 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
 
         {/* Right CTA Actions */}
         <div className="hidden md:flex items-center gap-4">
-          <a
-            href="tel:9712552483"
-            className="flex items-center gap-2 text-xs font-bold text-on-surface bg-surface-container hover:bg-surface-container-high px-4 py-2.5 rounded-lg border border-outline/20 transition-all duration-200"
-          >
-            <span className="material-symbols-outlined text-sm text-primary">call</span>
-            <span>9712552483 / 9909885429</span>
-          </a>
-
-          <button
+          <motion.button
+            {...buttonHover}
             onClick={onOpenQuote}
-            className="bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-bold hover:scale-95 transition-transform duration-200 shadow-md flex items-center gap-2"
+            className="bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-bold shadow-md flex items-center gap-2"
           >
             <span>Get a Quote</span>
             <span className="material-symbols-outlined text-base">bolt</span>
-          </button>
+          </motion.button>
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -75,43 +69,44 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface/98 backdrop-blur-xl border-b border-outline/20 px-gutter py-6 space-y-4 shadow-xl">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate(link.key);
-              }}
-              className="block font-bold text-on-surface hover:text-primary py-2.5 border-b border-surface-container"
-            >
-              {link.name}
-            </a>
-          ))}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            className="lg:hidden overflow-y-auto max-h-[80vh] bg-surface/98 backdrop-blur-xl border-b border-outline/20 px-4 sm:px-6 py-5 space-y-3 shadow-xl"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate(link.key);
+                }}
+                className="block font-bold text-on-surface hover:text-primary py-2.5 border-b border-surface-container"
+              >
+                {link.name}
+              </a>
+            ))}
 
-          <div className="pt-3 flex flex-col gap-3">
-            <a
-              href="tel:9712552483"
-              className="w-full bg-surface-container text-on-surface py-3 rounded-lg font-bold text-center text-sm flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-base text-primary">call</span>
-              <span>Call: 9712552483 / 9909885429</span>
-            </a>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenQuote();
-              }}
-              className="w-full bg-primary text-on-primary py-3 rounded-lg font-bold text-center text-sm shadow-md"
-            >
-              Get a Free Quote
-            </button>
-          </div>
-        </div>
-      )}
+            <div className="pt-3">
+              <motion.button
+                {...buttonHover}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenQuote();
+                }}
+                className="w-full bg-primary text-on-primary py-3 rounded-lg font-bold text-center text-sm shadow-md"
+              >
+                Get a Free Quote
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

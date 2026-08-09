@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { fadeInUp, staggerContainer, buttonHover } from '../utils/motion';
 
 export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
   const [activeFaq, setActiveFaq] = useState(0);
@@ -58,10 +59,10 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
   ];
 
   const towns = [
-  'Ahmedabad',
-  'Gandhinagar',
-  'Himatnagar'
-];
+    'Ahmedabad',
+    'Gandhinagar',
+    'Himatnagar'
+  ];
 
   const packages = [
     {
@@ -84,20 +85,20 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
   const certifications = ['IS 732 Safety Compliance', 'Licensed Electricians (State)', 'Insured & Bonded', 'ISO-aligned QA Processes'];
 
   const faqs = [
-    {q: 'What is your typical response time for emergencies?', a: 'Our average emergency response time in Ahmedabad and Gandhinagar is under 60 minutes; rural Sabarkantha teams respond within same-day or next-morning depending on location.'},
-    {q: 'Do you provide written estimates?', a: 'Yes — we provide free on-site estimates and a detailed written quote before work begins.'},
-    {q: 'Are your electricians certified?', a: 'All our technicians are licensed, trained in safety protocols, and follow IS and National Electrical Code guidance.'},
+    { q: 'What is your typical response time for emergencies?', a: 'Our average emergency response time in Ahmedabad and Gandhinagar is under 60 minutes; rural Sabarkantha teams respond within same-day or next-morning depending on location.' },
+    { q: 'Do you provide written estimates?', a: 'Yes — we provide free on-site estimates and a detailed written quote before work begins.' },
+    { q: 'Are your electricians certified?', a: 'All our technicians are licensed, trained in safety protocols, and follow IS and National Electrical Code guidance.' },
   ];
 
   const testimonials = [
-    {author: 'R. Patel — Ahmedabad', quote: 'Fast, reliable and professional. Resolved a complex wiring fault the same day.'},
-    {author: 'S. Mehta — Himatnagar', quote: 'Excellent workmanship during our factory panel upgrade. Highly recommended.'}
+    { author: 'R. Patel — Ahmedabad', quote: 'Fast, reliable and professional. Resolved a complex wiring fault the same day.' },
+    { author: 'S. Mehta — Himatnagar', quote: 'Excellent workmanship during our factory panel upgrade. Highly recommended.' }
   ];
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-20 text-on-surface">
+    <div className="min-h-screen bg-background pt-6 pb-20 text-on-surface">
       <div className="mx-auto max-w-container-max px-gutter">
-        <div className="mb-8 flex flex-wrap items-center gap-3">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
           <button
             onClick={onBackHome}
             className="inline-flex items-center gap-2 rounded-xl border border-outline-variant/30 bg-surface-container px-4 py-2.5 text-xs font-black text-on-surface transition-all hover:bg-primary/10 hover:text-primary"
@@ -110,59 +111,98 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-[36px] border border-outline-variant/20 bg-gradient-to-br from-primary/12 via-surface-container-lowest to-white shadow-[0px_20px_60px_rgba(15,23,42,0.08)]">
-          <div className="grid gap-8 p-8 md:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:p-16">
-            <div>
-              <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-primary">
+        <div className="overflow-hidden rounded-2xl sm:rounded-[36px] border border-outline-variant/20 bg-gradient-to-br from-primary/12 via-surface-container-lowest to-white shadow-[0px_20px_60px_rgba(15,23,42,0.08)]">
+          <div className="grid gap-6 sm:gap-8 p-4 sm:p-8 lg:p-12 lg:grid-cols-2 items-center">
+            <motion.div
+              initial="hidden"
+              animate="show"
+              variants={staggerContainer(0.1, 0.1)}
+            >
+              <motion.p variants={fadeInUp(0)} className="mb-2 sm:mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-primary">
                 Trusted Electrical Partner
-              </p>
-              <h1 className="mb-4 font-headline-lg text-headline-lg font-extrabold text-on-primary-fixed">
+              </motion.p>
+              <motion.h1 variants={fadeInUp(0.1)} className="mb-3 sm:mb-4 font-headline text-xl sm:text-3xl lg:text-headline-lg font-extrabold text-on-primary-fixed leading-tight">
                 Prakash Electrical Service is one of the best electrical service providers in Ahmedabad, Gandhinagar, and Sabarkantha including Himatnagar
-              </h1>
-              <p className="max-w-2xl text-lg leading-relaxed text-on-surface-variant">
+              </motion.h1>
+              <motion.p variants={fadeInUp(0.2)} className="max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed text-on-surface-variant">
                 We provide dependable electrical services for homes, offices, businesses, and industrial sites across Ahmedabad, Gandhinagar, and Sabarkantha. From new electrical installations to urgent repairs, our expert team delivers safe, efficient, and long-lasting solutions.
-              </p>
+              </motion.p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button
+              <motion.div variants={fadeInUp(0.3)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <motion.button
+                  {...buttonHover}
                   onClick={onOpenQuote}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-on-primary transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-on-primary transition-shadow hover:shadow-lg"
                 >
                   <span>Get Free Consultation</span>
                   <span className="material-symbols-outlined text-lg">bolt</span>
-                </button>
-                <a
+                </motion.button>
+                <motion.a
+                  {...buttonHover}
                   href="tel:9712552483"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant/30 bg-surface-container px-6 py-3.5 font-bold text-on-surface transition-all hover:bg-primary/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-outline-variant/30 bg-surface-container px-6 py-3.5 font-bold text-on-surface transition-colors hover:bg-primary/10"
                 >
                   <span className="material-symbols-outlined text-lg text-primary">call</span>
                   <span>9712552483 / 9909885429</span>
-                </a>
-              </div>
-            </div>
+                </motion.a>
+              </motion.div>
+            </motion.div>
 
-            {/* right column: removed service overview (moved below) */}
-            <div className="hidden lg:block" />
+            {/* Right side image filling the whole right side */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="relative overflow-hidden rounded-[28px] border border-outline-variant/20 bg-slate-900 shadow-xl min-h-[320px] lg:h-full lg:min-h-[400px]"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80"
+                alt="Prakash Electrical Service Coverage in Gujarat"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent p-6 flex flex-col justify-end text-white">
+                <span className="mb-2 inline-block w-fit rounded-full bg-primary px-3.5 py-1 text-xs font-black uppercase tracking-wider text-on-primary shadow-md">
+                  Certified Electrical Technicians
+                </span>
+                <h3 className="font-headline text-lg font-extrabold text-white mb-1">
+                  Ahmedabad • Gandhinagar • Sabarkantha • Himatnagar
+                </h3>
+                <p className="text-xs font-medium text-slate-200 leading-relaxed">
+                  Full-service industrial, commercial &amp; residential electrical work across Gujarat.
+                </p>
+              </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Full-width Service Coverage Overview (moved from right column) */}
         <div className="mt-8">
           <div className="mx-auto max-w-container-max px-gutter">
-            <div className="rounded-[28px] border border-outline-variant/20 bg-white p-6 shadow-md">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeInUp(0.1)}
+              className="rounded-[28px] border border-outline-variant/20 bg-white p-6 shadow-md"
+            >
               <p className="mb-3 font-label-caps text-label-caps uppercase tracking-[0.2em] text-on-surface-variant">
                 Service coverage overview
               </p>
               <div className="space-y-3">
                 {serviceAreas.map((area) => (
-                  <div key={area.city} className="rounded-2xl bg-white p-4 shadow-sm border border-outline-variant/10">
+                  <motion.div
+                    key={area.city}
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="rounded-2xl bg-white p-4 shadow-sm border border-outline-variant/10 transition-shadow hover:shadow-md"
+                  >
                     <div className="font-headline-md text-headline-md font-bold text-on-surface">{area.city}</div>
                     <div className="mt-1 text-sm leading-relaxed text-on-surface-variant">{area.description}</div>
                     <div className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">{area.keyword}</div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
@@ -247,7 +287,7 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
             <div className="mt-6 rounded-2xl border border-outline-variant/20 bg-white p-4">
               <p className="mb-3 font-label-caps text-label-caps uppercase tracking-[0.12em] text-primary">Local Testimonials</p>
               <div className="space-y-3">
-                {testimonials.map((t,i) => (
+                {testimonials.map((t, i) => (
                   <div key={i} className="rounded-lg p-3 bg-white border border-outline-variant/10 shadow-sm">
                     <div className="text-sm italic text-on-surface-variant">“{t.quote}”</div>
                     <div className="mt-2 text-xs font-bold text-on-surface">— {t.author}</div>
@@ -325,7 +365,7 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Contact</p>
             <div className="mt-5 space-y-3 text-sm text-slate-600">
               <p>Phone: 9712552483 / 9909885429</p>
-              <p>Email: info@prakashelectricalservice.com</p>
+              <p>Email: hydaralibhatt89@gmail.com</p>
             </div>
           </div>
           <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">

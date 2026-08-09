@@ -1,10 +1,27 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
+  const [activeImgIndex, setActiveImgIndex] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (activeImgIndex === null || !project?.gallery) return;
+      if (e.key === 'Escape') setActiveImgIndex(null);
+      if (e.key === 'ArrowLeft') {
+        setActiveImgIndex((prev) => (prev > 0 ? prev - 1 : project.gallery.length - 1));
+      }
+      if (e.key === 'ArrowRight') {
+        setActiveImgIndex((prev) => (prev < project.gallery.length - 1 ? prev + 1 : 0));
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeImgIndex, project]);
+
   if (!project) return null;
 
   return (
-    <div className="min-h-screen bg-background text-on-surface pt-24 pb-20 animate-fade-in-up">
+    <div className="min-h-screen bg-background text-on-surface pt-6 pb-20 animate-fade-in-up">
       <div className="border-b border-outline-variant/20 bg-surface-container-lowest/90 py-4 shadow-sm backdrop-blur">
         <div className="container-max flex items-center justify-between">
           <button
@@ -23,9 +40,9 @@ export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
         </div>
       </div>
 
-      <div className="container-max my-8 space-y-10">
-        <div className="relative overflow-hidden rounded-[36px] border-4 border-white bg-slate-950 shadow-2xl">
-          <div className="relative h-80 w-full md:h-[450px]">
+      <div className="container-max my-4 sm:my-8 space-y-6 sm:space-y-10">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-[36px] border-2 sm:border-4 border-white bg-slate-950 shadow-2xl">
+          <div className="relative h-60 sm:h-80 w-full md:h-[450px]">
             <img
               src={project.bg || project.img}
               alt={project.title}
@@ -34,48 +51,48 @@ export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent"></div>
           </div>
 
-          <div className="absolute bottom-8 left-8 right-8 max-w-3xl text-white">
-            <span className="mb-4 inline-block rounded-full bg-primary-container px-4 py-1.5 text-xs font-black uppercase tracking-widest text-on-primary-container shadow-md">
+          <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 max-w-3xl text-white">
+            <span className="mb-2 sm:mb-4 inline-block rounded-full bg-primary-container px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-on-primary-container shadow-md">
               {project.tag || project.category || 'Featured Electrical Project'}
             </span>
-            <h1 className="mb-3 font-headline text-3xl font-black leading-tight text-white md:text-5xl">
+            <h1 className="mb-2 sm:mb-3 font-headline text-xl sm:text-3xl md:text-5xl font-black leading-tight text-white">
               {project.title}
             </h1>
-            <p className="max-w-2xl text-base font-medium leading-relaxed text-slate-200 md:text-lg">
+            <p className="max-w-2xl text-xs sm:text-base md:text-lg font-medium leading-relaxed text-slate-200 line-clamp-3 sm:line-clamp-none">
               {project.desc || project.summary}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 rounded-3xl border border-outline-variant/20 bg-slate-900 p-6 text-center text-white shadow-xl md:grid-cols-4 md:p-8">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl sm:rounded-3xl border border-outline-variant/20 bg-slate-900 p-4 text-center text-white shadow-xl md:grid-cols-4 sm:p-6 md:p-8">
           <div>
-            <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Client</div>
-            <div className="text-base font-black text-white">{project.client || 'Industrial Client'}</div>
+            <div className="mb-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Client</div>
+            <div className="text-sm sm:text-base font-black text-white">{project.client || 'Industrial Client'}</div>
           </div>
           <div>
-            <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Location</div>
-            <div className="text-base font-black text-white">{project.location || 'Gujarat, India'}</div>
+            <div className="mb-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Location</div>
+            <div className="text-sm sm:text-base font-black text-white">{project.location || 'Gujarat, India'}</div>
           </div>
           <div>
-            <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Duration</div>
-            <div className="text-base font-black text-white">{project.duration || 'Completed'}</div>
+            <div className="mb-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Duration</div>
+            <div className="text-sm sm:text-base font-black text-white">{project.duration || 'Completed'}</div>
           </div>
           <div>
-            <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Voltage System</div>
-            <div className="text-base font-black text-primary-fixed">{project.voltage || '415V System'}</div>
+            <div className="mb-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-primary-fixed">Voltage System</div>
+            <div className="text-sm sm:text-base font-black text-primary-fixed">{project.voltage || '415V System'}</div>
           </div>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-8">
-            <div className="rounded-[32px] border border-outline-variant/20 bg-surface-container-lowest p-8 shadow-sm md:p-10">
-              <h2 className="mb-4 flex items-center gap-3 font-headline text-2xl font-black text-on-surface">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <span className="material-symbols-outlined text-2xl">description</span>
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12">
+          <div className="space-y-6 sm:space-y-10 lg:col-span-8">
+            <div className="rounded-2xl sm:rounded-[32px] border border-outline-variant/20 bg-surface-container-lowest p-5 sm:p-8 md:p-10 shadow-sm">
+              <h2 className="mb-3 sm:mb-4 flex items-center gap-3 font-headline text-lg sm:text-2xl font-black text-on-surface">
+                <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="material-symbols-outlined text-xl sm:text-2xl">description</span>
                 </span>
                 <span>Project Overview</span>
               </h2>
-              <p className="mb-6 text-base font-medium leading-relaxed text-on-surface-variant md:text-lg">
+              <p className="mb-6 text-sm sm:text-base md:text-lg font-medium leading-relaxed text-on-surface-variant">
                 {project.fullStory || 'Prakash Electrical Service delivered a complete, reliable electrical installation with careful planning, certified workmanship, and strict compliance standards.'}
               </p>
 
@@ -124,24 +141,6 @@ export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
                 ))}
               </div>
             </div>
-
-            {project.gallery && project.gallery.length > 0 && (
-              <div className="rounded-[32px] border border-outline-variant/20 bg-surface-container-lowest p-8 shadow-sm">
-                <h3 className="mb-6 flex items-center gap-3 font-headline text-xl font-black text-on-surface">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <span className="material-symbols-outlined text-2xl">photo_library</span>
-                  </span>
-                  <span>Project Gallery</span>
-                </h3>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {project.gallery.map((imgUrl, i) => (
-                    <div key={`${imgUrl}-${i}`} className="aspect-video overflow-hidden rounded-2xl border border-outline-variant/20 shadow-md">
-                      <img src={imgUrl} alt={`${project.title} gallery ${i + 1}`} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="space-y-8 lg:col-span-4">
@@ -179,7 +178,138 @@ export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
             </div>
           </div>
         </div>
+
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="w-full space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h3 className="flex items-center gap-3 font-headline text-xl font-black text-on-surface">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="material-symbols-outlined text-2xl">photo_library</span>
+                </span>
+                <span>Project Gallery ({project.gallery.length} Photos)</span>
+              </h3>
+              <span className="flex items-center gap-1.5 rounded-full bg-surface-container px-3 py-1.5 text-xs font-bold text-on-surface-variant">
+                <span className="material-symbols-outlined text-base text-primary">zoom_in</span>
+                Click any photo to open full screen
+              </span>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {project.gallery.map((imgUrl, i) => (
+                <div
+                  key={`${imgUrl}-${i}`}
+                  onClick={() => setActiveImgIndex(i)}
+                  className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-3xl bg-slate-900 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`${project.title} gallery ${i + 1}`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <div className="flex items-center justify-between text-white">
+                      <span className="rounded-full bg-primary/90 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-on-primary shadow">
+                        Photo #{i + 1}
+                      </span>
+                      <span className="flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                        <span className="material-symbols-outlined text-sm">fullscreen</span>
+                        Enlarge
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Fullscreen Lightbox Modal */}
+      {activeImgIndex !== null && project.gallery && (
+        <div
+          onClick={() => setActiveImgIndex(null)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/95 p-4 sm:p-8 backdrop-blur-md animate-fade-in-up"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex w-full max-w-6xl items-center justify-between text-white"
+          >
+            <div className="flex items-center gap-3">
+              <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-black uppercase text-primary">
+                Gallery Viewer
+              </span>
+              <span className="text-sm font-bold text-slate-300">
+                Photo {activeImgIndex + 1} of {project.gallery.length}
+              </span>
+            </div>
+            <button
+              onClick={() => setActiveImgIndex(null)}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 hover:text-primary"
+              aria-label="Close fullscreen view"
+            >
+              <span className="material-symbols-outlined text-2xl">close</span>
+            </button>
+          </div>
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[75vh] w-full max-w-6xl items-center justify-center py-4"
+          >
+            {project.gallery.length > 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveImgIndex((prev) => (prev > 0 ? prev - 1 : project.gallery.length - 1));
+                }}
+                className="absolute left-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-all hover:bg-primary hover:scale-110 active:scale-95 sm:left-4"
+                aria-label="Previous photo"
+              >
+                <span className="material-symbols-outlined text-3xl">chevron_left</span>
+              </button>
+            )}
+
+            <img
+              src={project.gallery[activeImgIndex]}
+              alt={`${project.title} enlarged photo ${activeImgIndex + 1}`}
+              className="max-h-[75vh] max-w-full rounded-2xl border border-white/10 object-contain shadow-2xl"
+            />
+
+            {project.gallery.length > 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveImgIndex((prev) => (prev < project.gallery.length - 1 ? prev + 1 : 0));
+                }}
+                className="absolute right-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-all hover:bg-primary hover:scale-110 active:scale-95 sm:right-4"
+                aria-label="Next photo"
+              >
+                <span className="material-symbols-outlined text-3xl">chevron_right</span>
+              </button>
+            )}
+          </div>
+
+          {project.gallery.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-w-xl items-center gap-3 overflow-x-auto p-2"
+            >
+              {project.gallery.map((thumbUrl, idx) => (
+                <button
+                  key={`${thumbUrl}-thumb-${idx}`}
+                  onClick={() => setActiveImgIndex(idx)}
+                  className={`h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
+                    idx === activeImgIndex
+                      ? 'border-primary scale-105 shadow-lg'
+                      : 'border-white/20 opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img src={thumbUrl} alt="Thumbnail" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

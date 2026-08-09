@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { fadeInUp, staggerContainer, buttonHover } from '../utils/motion';
 
 export default function Solutions({ onSelectProject, onOpenQuote }) {
   const solutions = [
@@ -83,20 +85,137 @@ export default function Solutions({ onSelectProject, onOpenQuote }) {
       clientCompany: 'Grand Palace Banquets',
     },
     {
-      id: 'sol-healthcare',
-      title: 'Healthcare Infrastructure',
-      fullTitle: 'Hospital & Critical Medical Electrification',
-      desc: 'Isolated power systems (IPS), ICU backup UPS grids, medical equipment clean earthing, and zero-downtime safety.',
-      bg: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
-      tag: 'Healthcare Work',
-      client: 'Multi-Specialty Hospitals & Clinics',
-      location: 'Vadodara / Ahmedabad',
-      duration: '5-8 Weeks',
-      voltage: '415V Dual-Grid Isolated Power',
-      fullStory: 'High-reliability electrical design and implementation for a 150-bed multi-specialty hospital. Installed Isolated Power Systems (IPS) for operation theaters, dedicated clean earthing for MRI & CT scan machinery, automatic dual-UPS transfer systems, and emergency life-support power circuits.',
-      testimonial: 'Electrical safety in a hospital is critical. Prakash Electrical delivered immaculate zero-downtime wiring and isolated power panels for our operation theaters.',
-      clientName: 'Dr. K. Mehta',
-      clientCompany: 'Apex Multi-Specialty Hospital',
+      id: 'sol-1',
+      title: 'Residential Wiring & Repairs',
+      fullTitle: 'Residential House Wiring & Modern Power Distribution',
+      tag: 'Home Execution',
+      desc: 'Complete house wiring, MCB DB panel fitting, fan & smart light installation, grounding, and emergency fault repair across Gujarat.',
+      bg: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+      client: 'Residential Partner',
+      location: 'Ahmedabad & Gandhinagar',
+      duration: 'Ongoing Services',
+      voltage: '230V / 415V Dual System',
+      services: [
+        'Full House Wiring',
+        'MCB DB Box Fitting',
+        'Earthing / Grounding',
+        'Inverter Wiring',
+        'Fault Troubleshooting'
+      ],
+
+      highlights: [
+        'Safe and concealed wiring execution complying with National Electrical Code.',
+        'High-grade fire-resistant copper cables and modular switches installed.',
+        'Quick turnarounds for emergency breakdown visits.'
+      ],
+
+      fullStory: 'Prakash Electrical Service provides complete residential electrical installations, rewire projects, and immediate fault resolution. We ensure homeowner safety with strict insulation testing and earthing checks.'
+    },
+    {
+      id: 'sol-2',
+      title: 'Commercial Electrification',
+      fullTitle: 'Commercial Complex & Retail Electrification',
+      tag: 'Commercial Projects',
+      desc: '3-Phase electrical panel installation, commercial shop wiring, architectural display lighting, and heavy load distribution.',
+      bg: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=80',
+      client: 'Retail & Office Clients',
+      location: 'Gujarat Region',
+      duration: 'Project Based',
+      voltage: '415V 3-Phase Power System',
+      services: [
+        '3-Phase Main Panels',
+        'Commercial Lighting',
+        'Cable Trays & Trunking',
+        'UPS & DG Backup Integration'
+      ],
+      highlights: [
+        'Balanced phase load distribution to eliminate tripping.',
+        'Sleek architectural LED track & accent lighting execution.',
+        'Minimal business downtime during panel upgrades.'
+      ],
+      fullStory: 'We execute complete electrical setups for retail showrooms, corporate offices, and commercial complexes across Sabarkantha and Ahmedabad, ensuring reliable power supply for business continuity.'
+    },
+
+    {
+      id: 'sol-3',
+      title: 'Industrial High-Voltage Systems',
+      fullTitle: 'Industrial Power Systems & Transformer Work',
+      tag: 'Industrial Execution',
+      desc: 'Substation maintenance, HT/LT cable laying, industrial control panel wiring, and heavy motor starter connections.',
+      bg: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80',
+      client: 'Industrial Manufacturers',
+      location: 'Himatnagar & GIDC Estates',
+      duration: 'Turnkey Contract',
+      voltage: '11kV / 415V Substation',
+      services: [
+        'HT/LT Cable Jointing',
+        'Motor Control Centers (MCC)',
+        'Transformer Erection',
+        'Capacitor Bank APFC'
+      ],
+      highlights: [
+        'Heavy-duty industrial cabling and cable tray installations.',
+        'APFC panel setups for power factor correction and energy efficiency.',
+        'Comprehensive megger testing and continuity certification.'
+      ],
+      fullStory: 'Our senior electrician team delivers turnkey industrial electrical infrastructure, transformer connections, and factory power distribution designed for 24/7 continuous operation.'
+    },
+    {
+      id: 'sol-4',
+      title: 'Hospital & Healthcare Power',
+      fullTitle: 'Healthcare Electrical Wiring & Emergency Power',
+      tag: 'Critical Healthcare',
+      desc: 'Sterile ICU/OT electrical supply, automatic transfer switches (ATS), DG synchronization, and uninterrupted hospital wiring.',
+      bg: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80',
+      client: 'Hospitals & Medical Centers',
+      location: 'Himatnagar & Sabarkantha',
+      duration: 'Turnkey Project',
+      voltage: '415V Hospital Grid',
+      services: ['Isolated Power Supply', 'Automatic Transfer Switches', 'ICU Power Backup', 'Medical Lighting'],
+      highlights: [
+        'Zero-downtime ATS switchover for uninterrupted medical equipment support.',
+        'Isolated grounding for sensitive diagnostic machines.',
+        'Compliant with hospital safety & emergency power regulations.'
+      ],
+      fullStory: 'Healthcare facilities require absolute power reliability. Prakash Electrical Service engineers custom hospital electrical systems with instant generator backup switchover and fail-safe distribution.'
+    },
+    {
+      id: 'sol-5',
+      title: 'Banquet & Event Lighting',
+      fullTitle: 'Banquet Hall & Event Electrical Systems',
+      tag: 'Hospitality & Events',
+      desc: 'High-capacity event power distribution, decorative chandelier wiring, stage lighting controls, and outdoor venue power.',
+      bg: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1400&q=80',
+      client: 'Banquet Halls & Venues',
+      location: 'Gujarat',
+      duration: 'Custom Setup',
+      voltage: '415V High Capacity Grid',
+      services: ['Decorative Lighting Control', 'Stage Power Feeds', 'High Capacity Load Balancing', 'Venue Emergency Lights'],
+      highlights: [
+        'Vibrant lighting distribution with dimmable zoning.',
+        'Heavy amperage feeds for stage LED screens and sound systems.',
+        'Concealed safety routing for guest areas.'
+      ],
+      fullStory: 'We design and execute high-impact banquet hall electrical distribution systems capable of handling massive lighting, sound, and HVAC loads safely.'
+    },
+    {
+      id: 'sol-6',
+      title: '24/7 Emergency Repairs',
+      fullTitle: '24/7 Rapid Emergency Electrical Repair',
+      tag: 'Emergency Response',
+      desc: 'Instant technician dispatch for short circuits, main DB box burnouts, transformer trips, and power outages.',
+      bg: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80',
+      client: 'Emergency Calls',
+      location: 'All Service Areas',
+      duration: 'Instant Dispatch',
+      voltage: 'Single & 3-Phase Systems',
+      services: ['Short Circuit Repair', 'Burned Wire Replacement', 'Main Switchgear Repair', 'Instant Power Restoration'],
+      highlights: [
+        'Rapid response dispatch across Gujarat.',
+        'Equipped with thermal imagers and digital fault detectors.',
+        'Safe emergency isolation and permanent fix.'
+      ],
+      fullStory: 'Power emergencies happen without warning. Our 24/7 emergency repair unit brings immediate testing, fault tracing, and rapid restoration to prevent extended downtime.'
     },
   ];
 
@@ -104,37 +223,62 @@ export default function Solutions({ onSelectProject, onOpenQuote }) {
     <section id="solutions" className="py-xl bg-on-secondary-fixed text-white overflow-hidden">
       <div className="max-w-container-max mx-auto px-gutter">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-xl gap-md">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.05 }}
+          variants={staggerContainer(0.1, 0)}
+          className="flex flex-col md:flex-row justify-between items-start md:items-end mb-xl gap-md"
+        >
           <div className="max-w-2xl">
-            <span className="inline-block px-4 py-2 bg-primary/20 text-inverse-primary font-label-caps text-label-caps rounded-full mb-md font-bold tracking-wider border border-primary/30">
+            <motion.span
+              variants={fadeInUp(0)}
+              className="inline-block px-4 py-2 bg-primary/20 text-inverse-primary font-label-caps text-label-caps rounded-full mb-md font-bold tracking-wider border border-primary/30"
+            >
               SERVICES SPECTRUM
-            </span>
-            <h2 className="font-headline-lg text-headline-lg text-on-primary mb-md font-extrabold">
+            </motion.span>
+            <motion.h2
+              variants={fadeInUp(0.1)}
+              className="font-headline-lg text-headline-lg text-on-primary mb-md font-extrabold"
+            >
               Specialized Electrical Solutions
-            </h2>
-            <p className="text-secondary-fixed-dim font-body-lg">
+            </motion.h2>
+            <motion.p
+              variants={fadeInUp(0.2)}
+              className="text-secondary-fixed-dim font-body-lg"
+            >
               From smart home integration to heavy industrial wiring, hospital power grids, and banquet lighting.
-            </p>
+            </motion.p>
           </div>
-          <button
+          <motion.button
+            {...buttonHover}
             onClick={onOpenQuote}
-            className="hidden md:flex items-center gap-2 bg-surface-container-lowest text-on-primary-fixed px-lg py-md rounded-xl font-bold hover:bg-white transition-all shadow-lg"
+            className="hidden md:flex items-center gap-2 bg-surface-container-lowest text-on-primary-fixed px-lg py-md rounded-xl font-bold hover:bg-white transition-colors shadow-lg"
           >
             <span>Request Estimate</span>
             <span className="material-symbols-outlined text-base">bolt</span>
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
 
         {/* 6 Cards Aspect Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer(0.1, 0)}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md"
+        >
           {solutions.map((item) => (
-            <div
+            <motion.div
               key={item.id}
+              variants={fadeInUp(0)}
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
               onClick={() => onSelectProject({ ...item, title: item.fullTitle })}
-              className="group relative aspect-[3/4] rounded-[32px] overflow-hidden cursor-pointer shadow-xl border border-white/10 hover:border-primary-container transition-all duration-500"
+              className="group relative aspect-[3/4] rounded-[32px] overflow-hidden cursor-pointer shadow-xl border border-white/10 hover:border-primary-container transition-shadow duration-500"
             >
               <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                 style={{ backgroundImage: `url('${item.bg}')` }}
               ></div>
               <div className="absolute inset-0 bg-gradient-to-t from-on-secondary-fixed via-on-secondary-fixed/50 to-transparent opacity-90"></div>
@@ -148,14 +292,14 @@ export default function Solutions({ onSelectProject, onOpenQuote }) {
                 <p className="text-secondary-fixed-dim text-xs sm:text-sm line-clamp-2 transition-opacity duration-300">
                   {item.desc}
                 </p>
-                <div className="mt-3 flex items-center gap-1 text-xs font-bold text-inverse-primary group-hover:translate-x-1 transition-transform">
+                <div className="mt-3 flex items-center gap-1 text-xs font-bold text-inverse-primary group-hover:translate-x-1.5 transition-transform">
                   <span>View Case Details</span>
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
