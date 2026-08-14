@@ -7,13 +7,13 @@ export default function Testimonials() {
     {
       quote: "Prakash Electrical Service executed our High-Voltage substation project 100% on schedule with zero safety compromises. Truly outstanding engineering standards.",
       author: "Rajesh Varma",
-      role: "Substation Operations Manager, Tata Power",
+      role: "Substation Operations Manager, The Parterra Hotel",
       avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBt_r25xqU0mTuX6Vv9K4Mn23G-qR5q1NHE6HhlRc0Da904yXU5LxN199KQ48Nb8w4FhAyJuwad3Y3FqdYjvNX3YJOQhq9N3DZXY-2eZHeYevJMJYzisxQI9eErmoBsWiHp0HtYie8zIc5jjy3y_P9y0jY22lL8upHHCkl36ci11J45vs6CrPnxLVzhbLbSx4zi387zugrXbxpDVkFhbNsmOiQssMbrnb1AudPrnzZ-X1YP_JW99CHq1TcVoJSejSWBAaLdD2xhWfE"
     },
     {
       quote: "We renovated our corporate tech park and Prakash's team handled the complex busbar wiring and smart lighting with incredible precision and zero business downtime.",
       author: "Anand Patel",
-      role: "Infrastructure Head, Infosys",
+      role: "Infrastructure Head, La Ariba Hotel",
       avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBRUREt2qIHMkpkGbeYovDN6azY2aMLn4WbfVZ2uB6uhrMs70FKmfTntA2k5AGsiJXy0jR1s4LYg90gOvcFg3MNBJm65emWeQ4fRwUEidtKqvgJqDwOh27KiRKvLek-Kr3CmmKLlQRZmv0x2lb7KENdu1zOhuaj7ImYLNoBN3lptmAcaoqkVr88MsktFvRPWEzn6zM8BhBRIzBGlGO-5Yn1MPs_ddKvyBQNHnDzuJ3zvZkr1vjLyXOS5v27nS7JIVdHrxZ2_PiDf1s"
     },
     {

@@ -30,11 +30,36 @@ function App() {
     setActiveTab(tabKey);
     if (tabKey === 'service-areas') {
       setCurrentPage('service-areas');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
+      const isAlreadyHome = currentPage === 'home';
       setCurrentPage('home');
+      setSelectedProject(null);
+
+      const scrollToTarget = () => {
+        if (tabKey === 'home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const elem = document.getElementById(tabKey);
+          if (elem) {
+            const navOffset = 70;
+            const elementPosition = elem.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - navOffset;
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      };
+
+      if (isAlreadyHome) {
+        // Small delay ensures mobile menu closing animation doesn't disrupt scroll calculation
+        setTimeout(scrollToTarget, 50);
+      } else {
+        setTimeout(scrollToTarget, 120);
+      }
     }
-    setSelectedProject(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectProject = (project) => {

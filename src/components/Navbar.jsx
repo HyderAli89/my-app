@@ -33,7 +33,10 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => onNavigate(link.key)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(link.key);
+              }}
               className={`font-body font-semibold text-sm transition-colors duration-300 ${activeTab === link.key
                 ? 'text-primary dark:text-inverse-primary border-b-2 border-primary dark:border-inverse-primary pb-1 font-bold'
                 : 'text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary'
@@ -82,7 +85,8 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => {
+                onClick={(e) => {
+                  e.preventDefault();
                   setMobileMenuOpen(false);
                   onNavigate(link.key);
                 }}
