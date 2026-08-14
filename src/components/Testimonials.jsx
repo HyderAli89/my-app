@@ -5,22 +5,22 @@ import { fadeInUp, staggerContainer } from '../utils/motion';
 export default function Testimonials() {
   const testimonials = [
     {
-      quote: "Prakash Electrical Service executed our High-Voltage substation project 100% on schedule with zero safety compromises. Truly outstanding engineering standards.",
-      author: "Rajesh Varma",
-      role: "Substation Operations Manager, The Parterra Hotel",
-      avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBt_r25xqU0mTuX6Vv9K4Mn23G-qR5q1NHE6HhlRc0Da904yXU5LxN199KQ48Nb8w4FhAyJuwad3Y3FqdYjvNX3YJOQhq9N3DZXY-2eZHeYevJMJYzisxQI9eErmoBsWiHp0HtYie8zIc5jjy3y_P9y0jY22lL8upHHCkl36ci11J45vs6CrPnxLVzhbLbSx4zi387zugrXbxpDVkFhbNsmOiQssMbrnb1AudPrnzZ-X1YP_JW99CHq1TcVoJSejSWBAaLdD2xhWfE"
+      quote: "Prakash Electrical Service executed our commercial power distribution, lighting control, and panel work from design to commissioning with zero safety compromises and timely handover.",
+      author: "Management Team",
+      role: "The Parterre — Sindhu Bhavan Road, Ahmedabad",
+      avatar: "https://cdn.phototourl.com/free/2026-07-26-5933f5fa-a4a4-4e27-bff1-56ef9819318c.png"
     },
     {
-      quote: "We renovated our corporate tech park and Prakash's team handled the complex busbar wiring and smart lighting with incredible precision and zero business downtime.",
-      author: "Anand Patel",
-      role: "Infrastructure Head, La Ariba Hotel",
-      avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBRUREt2qIHMkpkGbeYovDN6azY2aMLn4WbfVZ2uB6uhrMs70FKmfTntA2k5AGsiJXy0jR1s4LYg90gOvcFg3MNBJm65emWeQ4fRwUEidtKqvgJqDwOh27KiRKvLek-Kr3CmmKLlQRZmv0x2lb7KENdu1zOhuaj7ImYLNoBN3lptmAcaoqkVr88MsktFvRPWEzn6zM8BhBRIzBGlGO-5Yn1MPs_ddKvyBQNHnDzuJ3zvZkr1vjLyXOS5v27nS7JIVdHrxZ2_PiDf1s"
+      quote: "We renovated our hotel premises and Prakash's team handled complex room wiring, banquet decorative lighting, distribution panels, and emergency power readiness with incredible precision.",
+      author: "Hotel Management",
+      role: "La Ariba Hotel — Ahmedabad",
+      avatar: "https://cdn.phototourl.com/member/2026-07-26-d34effbf-3f1d-4c9b-8033-88b26c73b3a2.png"
     },
     {
-      quote: "Complete electrification for over 500 premium apartments executed flawlessly. Safe chemical earthing and clean labeled distribution boards across all towers.",
-      author: "Amit Shah",
-      role: "Project Vice President, Lodha Group",
-      avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuAgA-icnixIX1zgZPINLqCaC5u_WnECCtEIg9G-G_1jWyJSrPyyZQh8ye8ZY02fa5B11kf_sUB0291Nb2HZIxeOc_rayJ8fXUkneC3qnXG3RxQlsCrZQY9c5xFPt_RvwQ3tU98l6OYG9zj-3XkokVyUfMr5XGuaiwFjgJfP4No71AuGDIKhG2umqo8Zym8jsazopGoh373wttk8TLWPWrjzp8dypsj1iAeLHs3whkFDUGEIldbrYqRjU9Ik_c_-cOpKOzGuzCYNXec"
+      quote: "Complete healthcare electrical infrastructure delivered flawlessly with 100% safety compliance, distribution panels, emergency backup, and specialized medical area wiring.",
+      author: "Dr. Varis Ali Momin",
+      role: "Hope Hospital — Himatnagar",
+      avatar: "https://cdn.phototourl.com/free/2026-08-09-5bfabb4c-9dc3-4db7-b092-c26f95cedf80.png"
     }
   ];
 
