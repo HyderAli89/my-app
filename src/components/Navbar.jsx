@@ -17,8 +17,8 @@ export default function Navbar({ activeTab, onNavigate, onOpenQuote }) {
   ];
 
   return (
-    <nav className="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0px_10px_30px_rgba(15,23,42,0.05)] border-b border-outline-variant/20">
-      <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-gutter max-w-container-max mx-auto py-3 sm:py-4">
+    <nav className="bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0px_10px_30px_rgba(15,23,42,0.05)] border-b border-outline-variant/20">
+      <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-gutter max-w-container-max mx-auto py-2 sm:py-2.5">
         {/* Brand / Logo */}
         <button
           onClick={() => onNavigate('home')}

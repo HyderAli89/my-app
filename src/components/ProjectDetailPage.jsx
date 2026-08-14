@@ -21,7 +21,7 @@ export default function ProjectDetailPage({ project, onBack, onOpenQuote }) {
   if (!project) return null;
 
   return (
-    <div className="min-h-screen bg-background text-on-surface pt-6 pb-20 animate-fade-in-up">
+    <div className="min-h-screen bg-background text-on-surface pt-3 sm:pt-4 pb-20 animate-fade-in-up">
       <div className="border-b border-outline-variant/20 bg-surface-container-lowest/90 py-4 shadow-sm backdrop-blur">
         <div className="container-max flex items-center justify-between">
           <button

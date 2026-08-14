@@ -269,5 +269,292 @@ export const allProjects = [
       'Reliable electrical execution with professional workmanship and attention to safety.',
     clientName: 'Dr. Varis ali Momin',
     clientCompany: 'Hope Hospital'
+  },
+  {
+    id: 'satvam-food-llp',
+    title: 'Satvam Food LLP',
+    desc: 'Complete industrial electrical infrastructure for food processing and manufacturing operations with reliable power distribution, machinery connections, lighting, and safety systems.',
+    bg: 'https://cdn.phototourl.com/member/2026-08-14-88899357-ba70-4ae6-8dd4-e98afa25a983.png',
+    tag: 'Industrial',
+    category: 'Industrial',
+    client: 'Satvam Food LLP',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: 'Industrial Power Distribution',
+    services: [
+      'Industrial Cabling',
+      'Machinery Power',
+      'Power Distribution',
+      'Industrial Lighting',
+      'Earthing Systems',
+      'Panel Boards'
+    ],
+    highlights: [
+      'Executed electrical infrastructure for food processing and manufacturing operations.',
+      'Installed reliable power distribution and machinery connections.',
+      'Completed electrical testing and safety checks for continuous production.'
+    ],
+    gallery: [
+      'https://cdn.phototourl.com/member/2026-08-14-88899357-ba70-4ae6-8dd4-e98afa25a983.png'
+    ],
+    fullStory: 'Prakash Electrical Service completed industrial electrical works for Satvam Food LLP including power distribution, machinery power connections, industrial lighting, panel work, cable routing, and earthing systems.',
+    testimonial: 'Reliable industrial electrical execution with professional workmanship.',
+    clientName: 'Management Team',
+    clientCompany: 'Satvam Food LLP'
+  },
+  {
+    id: 'asian-tile-agl',
+    title: 'Asian Tile (AGL)',
+    desc: 'Industrial electrical infrastructure for tile manufacturing with heavy machinery power supply, distribution panels, industrial cabling, lighting, and earthing systems.',
+    bg: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Industrial',
+    category: 'Industrial',
+    client: 'Asian Tile (AGL)',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: 'Industrial Power Distribution',
+    services: [
+      'Machinery Power',
+      'Industrial Cabling',
+      'Power Distribution',
+      'Panel Boards',
+      'Industrial Lighting',
+      'Earthing Systems'
+    ],
+    highlights: [
+      'Delivered electrical infrastructure for heavy industrial manufacturing operations.',
+      'Provided reliable machinery power connections and industrial distribution.',
+      'Completed cable routing, panel installation, lighting, and earthing systems.'
+    ],
+    gallery: [
+      'https://cdn.phototourl.com/member/2026-08-14-e9319e15-3a10-4919-a577-d918862cf5a5.png'
+    ],
+    fullStory: 'Prakash Electrical Service executed industrial electrical works for Asian Tile (AGL), including machinery power supply, industrial cabling, distribution panels, lighting, cable routing, and earthing systems.',
+    testimonial: 'Professional industrial electrical work with dependable execution.',
+    clientName: 'Management Team',
+    clientCompany: 'Asian Tile (AGL)'
+  },
+  {
+    id: 'royal-fountain-hotel',
+    title: 'The Royal Fountain Hotel',
+    desc: 'Complete hospitality electrical installation covering guest rooms, common areas, decorative lighting, power distribution, emergency systems, and safety infrastructure.',
+    bg: 'https://cdn.phototourl.com/member/2026-08-14-0e3dce82-faec-419a-83c2-186c706aec14.png',
+    tag: 'Hospitality',
+    category: 'Hospitality',
+    client: 'The Royal Fountain Hotel',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: '415V Hospitality Distribution',
+    services: [
+      'Hotel Wiring',
+      'Power Distribution',
+      'Decorative Lighting',
+      'Emergency Lighting',
+      'Backup Systems',
+      'Safety Systems'
+    ],
+    highlights: [
+      'Executed complete electrical works for hotel guest and common areas.',
+      'Installed decorative and functional lighting for hospitality spaces.',
+      'Delivered reliable emergency power and electrical safety systems.'
+    ],
+    gallery: [
+      'https://cdn.phototourl.com/member/2026-08-14-d008f99d-ef46-427b-ad1d-fe5414eeb693.png',
+      'https://cdn.phototourl.com/member/2026-08-14-0e3dce82-faec-419a-83c2-186c706aec14.png',
+      'https://cdn.phototourl.com/member/2026-08-14-5233bd1a-e75a-4099-862b-b6c9eaa231bf.png',
+      'https://cdn.phototourl.com/member/2026-08-14-fffbba9d-63f6-4cc1-b349-2ba60d955b23.png',
+      'https://cdn.phototourl.com/member/2026-08-14-5b026161-d44a-4188-8219-e31f7c0d17e3.png',
+      'https://cdn.phototourl.com/member/2026-08-14-d439b41b-32ac-48ec-a4d9-9b1ea67d5f81.png',
+      'https://cdn.phototourl.com/member/2026-08-14-35f9eb73-286c-45dc-ba0f-60872309f8b4.png',
+      'https://cdn.phototourl.com/member/2026-08-14-a5db1a2c-7cc0-42a6-9eea-460744eb43f1.png',
+      'https://cdn.phototourl.com/member/2026-08-14-58d2ebc5-0035-4406-8647-4f30bf2dd566.png',
+      'https://cdn.phototourl.com/member/2026-08-14-4d4a3733-a5a5-408f-8810-0694f548c978.png',
+      'https://cdn.phototourl.com/member/2026-08-14-e08ed2f1-df6a-489b-a452-d0399eec2200.png',
+      'https://cdn.phototourl.com/member/2026-08-14-4627b40d-f233-4353-a999-0fc0e30f40ee.png',
+      'https://cdn.phototourl.com/member/2026-08-14-b2613034-fa57-4e0d-8003-ea63268eb152.png',
+      'https://cdn.phototourl.com/member/2026-08-14-c8fb0817-722a-402f-a24d-f49068f7b698.png',
+      'https://cdn.phototourl.com/member/2026-08-14-f69a0924-64f6-4463-9f31-330d152b6058.png',
+      'https://cdn.phototourl.com/member/2026-08-14-de04717e-4c9c-411e-a6d5-2501217ae4d8.png',
+      'https://cdn.phototourl.com/member/2026-08-14-a86f1fdb-3418-4942-9aea-df1ca59f800c.png',
+      'https://cdn.phototourl.com/member/2026-08-14-b3beae22-7604-4b56-9115-64d3ba469f8a.png',
+      'https://cdn.phototourl.com/member/2026-08-14-260d0d48-a8bf-4f9f-a795-0651af0970e1.png',
+    ],
+    fullStory: 'Prakash Electrical Service completed electrical infrastructure for The Royal Fountain Hotel, including hotel wiring, power distribution, decorative lighting, emergency lighting, backup systems, and electrical safety works.',
+    testimonial: 'Professional electrical execution with excellent attention to detail.',
+    clientName: 'Hotel Management',
+    clientCompany: 'The Royal Fountain Hotel'
+  },
+  {
+    id: 'festiva-hotel-banquet',
+    title: 'The Festiva Hotel & Banquet',
+    desc: 'Hospitality and banquet electrical infrastructure with guest room wiring, event lighting, stage power, distribution panels, emergency lighting, and backup systems.',
+    bg: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Hospitality',
+    category: 'Hospitality',
+    client: 'The Festiva Hotel & Banquet',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: '415V Hospitality Distribution',
+    services: [
+      'Hotel Wiring',
+      'Banquet Electrical',
+      'Stage Power',
+      'Decorative Lighting',
+      'Emergency Supply',
+      'Backup Systems'
+    ],
+    highlights: [
+      'Delivered electrical systems for hotel and banquet operations.',
+      'Installed event-ready stage and decorative lighting infrastructure.',
+      'Provided reliable power distribution and emergency backup systems.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80'
+    ],
+    fullStory: 'Prakash Electrical Service completed electrical works for The Festiva Hotel & Banquet, covering hotel wiring, banquet power, decorative lighting, stage power, distribution panels, emergency lighting, and backup systems.',
+    testimonial: 'High-quality electrical work completed with professional execution.',
+    clientName: 'Management Team',
+    clientCompany: 'The Festiva Hotel & Banquet'
+  },
+
+  {
+    id: 'sky-way-hotel',
+    title: 'Sky Way Hotel',
+    desc: 'Reliable hotel electrical infrastructure including room wiring, lighting, power distribution, emergency systems, and guest-area electrical services.',
+    bg: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Hospitality',
+    category: 'Hospitality',
+    client: 'Sky Way Hotel',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: '415V Hospitality Distribution',
+    services: [
+      'Hotel Wiring',
+      'Power Distribution',
+      'Lighting',
+      'Emergency Lighting',
+      'Backup Systems',
+      'Safety Systems'
+    ],
+    highlights: [
+      'Installed complete electrical systems for hotel operations.',
+      'Delivered efficient lighting and power distribution across guest areas.',
+      'Implemented emergency and safety systems for dependable operation.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80'
+    ],
+    fullStory: 'Prakash Electrical Service executed complete electrical works for Sky Way Hotel including guest room wiring, lighting, power distribution, emergency lighting, backup systems, and safety infrastructure.',
+    testimonial: 'Reliable electrical solutions with professional workmanship.',
+    clientName: 'Hotel Management',
+    clientCompany: 'Sky Way Hotel'
+  },
+
+  {
+    id: 'pushp-2-banquet-restaurant',
+    title: 'Pushp 2 Banquet & Restaurant',
+    desc: 'Complete electrical infrastructure for banquet and restaurant facilities including decorative lighting, kitchen power, event systems, distribution panels, and emergency supply.',
+    bg: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Commercial',
+    category: 'Commercial',
+    client: 'Pushp 2 Banquet & Restaurant',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: '415V Commercial Distribution',
+    services: [
+      'Banquet Electrical',
+      'Restaurant Wiring',
+      'Decorative Lighting',
+      'Kitchen Power',
+      'Panel Work',
+      'Emergency Supply'
+    ],
+    highlights: [
+      'Delivered event-ready electrical infrastructure for banquet operations.',
+      'Installed decorative lighting and reliable power distribution.',
+      'Provided dedicated electrical support for restaurant and kitchen equipment.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80'
+    ],
+    fullStory: 'Prakash Electrical Service completed electrical works for Pushp 2 Banquet & Restaurant, including banquet power, restaurant wiring, decorative lighting, kitchen equipment power, panel work, and emergency electrical systems.',
+    testimonial: 'Professional electrical execution with dependable service.',
+    clientName: 'Management Team',
+    clientCompany: 'Pushp 2 Banquet & Restaurant'
+  },
+
+  {
+    id: 'khaneja-industries',
+    title: 'Khaneja Industries',
+    desc: 'Industrial electrical infrastructure for manufacturing operations including machinery power, industrial cabling, power distribution, panel systems, lighting, and earthing.',
+    bg: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Industrial',
+    category: 'Industrial',
+    client: 'Khaneja Industries',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: 'Industrial Power Distribution',
+    services: [
+      'Industrial Cabling',
+      'Machinery Power',
+      'Power Distribution',
+      'Panel Boards',
+      'Industrial Lighting',
+      'Earthing Systems'
+    ],
+    highlights: [
+      'Built reliable electrical infrastructure for industrial operations.',
+      'Installed machinery power connections and industrial distribution systems.',
+      'Completed industrial lighting, panel work, cable routing, and earthing.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80'
+    ],
+    fullStory: 'Prakash Electrical Service completed industrial electrical infrastructure for Khaneja Industries including machinery power supply, industrial cabling, distribution panels, industrial lighting, cable routing, and earthing systems.',
+    testimonial: 'Reliable industrial electrical solutions delivered professionally.',
+    clientName: 'Factory Management',
+    clientCompany: 'Khaneja Industries'
+  },
+
+  {
+    id: 'airolam-laminated-industrial',
+    title: 'Airolam Laminated Industrial',
+    desc: 'Industrial electrical installation for laminated manufacturing operations with machinery power supply, industrial distribution, cabling, lighting, panels, and safety systems.',
+    bg: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1400&q=80',
+    tag: 'Industrial',
+    category: 'Industrial',
+    client: 'Airolam Laminated Industrial',
+    location: 'Gujarat',
+    year: '2024',
+    duration: 'Completed',
+    voltage: 'Industrial Power Distribution',
+    services: [
+      'Machinery Power',
+      'Industrial Cabling',
+      'Power Distribution',
+      'Panel Boards',
+      'Industrial Lighting',
+      'Safety Systems'
+    ],
+    highlights: [
+      'Executed electrical infrastructure for laminated manufacturing operations.',
+      'Provided dependable power supply for industrial machinery and equipment.',
+      'Completed panel installation, industrial lighting, cabling, and safety systems.'
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80'
+    ],
+    fullStory: 'Prakash Electrical Service executed complete industrial electrical works for Airolam Laminated Industrial, including machinery power supply, industrial cabling, power distribution, panel boards, industrial lighting, and electrical safety systems.',
+    testimonial: 'Professional industrial execution with reliable electrical infrastructure.',
+    clientName: 'Factory Management',
+    clientCompany: 'Airolam Laminated Industrial'
   }
+
 ];

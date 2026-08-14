@@ -6,7 +6,7 @@ export default function Hero({ onOpenQuote }) {
   const heroBg = "/hero_bg.png";
 
   return (
-    <section className="relative min-h-0 md:min-h-[921px] flex items-center overflow-hidden bg-background py-10 sm:py-16 md:py-xl" id="home">
+    <section className="relative overflow-hidden bg-background -mt-[56px] sm:-mt-[64px] pt-[100px] sm:pt-[108px] md:pt-[125px] pb-10 sm:pb-16 md:pb-20" id="home">
       {/* High-Res Background Image Layer */}
       <div className="absolute inset-0 z-0">
         <motion.div

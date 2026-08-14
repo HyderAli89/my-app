@@ -96,7 +96,7 @@ export default function ServiceAreasPage({ onBackHome, onOpenQuote }) {
   ];
 
   return (
-    <div className="min-h-screen bg-background pt-6 pb-20 text-on-surface">
+    <div className="min-h-screen bg-background pt-3 sm:pt-4 pb-20 text-on-surface">
       <div className="mx-auto max-w-container-max px-gutter">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <button
